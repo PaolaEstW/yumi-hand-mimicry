@@ -36,16 +36,8 @@ By combining **MediaPipe hand tracking** with the **Robotics Toolbox for Python*
 yumi-hand-mimicry/
 ├── followMyHand.ipynb      # Jupyter notebook prototype
 ├── yumiDosBrazos.py        # Dual-arm control script
-├── docs/
-│   └── demo.gif            # Example of YuMi mimicry (add image here)
 └── README.md
 ```
-
----
-
-## 📸 Demo
-(*Add a GIF or screenshot of YuMi replicating human hand movements here*)
-
 ---
 
 ## 🔮 Next Steps
