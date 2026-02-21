@@ -1,0 +1,28 @@
+{
+  "T_pixels_to_cm": [
+    [
+      0.12820513546466827,
+      0.0,
+      74.80769348144531
+    ],
+    [
+      0.0,
+      -0.625,
+      303.4375
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "image_size": [
+    640,
+    480
+  ],
+  "flip_x": false,
+  "flip_y": false,
+  "grid_cm": 1.0,
+  "axes": "xy",
+  "method": "lsd_perp + thick_lines_5cm + cross_anchor"
+}

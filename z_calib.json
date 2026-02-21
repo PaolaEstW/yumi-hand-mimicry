@@ -1,0 +1,14 @@
+{
+  "proxy": "dist_px(lm[5], lm[17])",
+  "mode": "sequential_keys_4step",
+  "min_scale_px": 4.0,
+  "left": {
+    "scale_low_px": 61.35988405271177,
+    "scale_high_px": 69.56564681262374
+  },
+  "right": {
+    "scale_low_px": 28.94894631265024,
+    "scale_high_px": 34.56224402446567
+  },
+  "saved_at": "2026-01-27 13:49:46"
+}
