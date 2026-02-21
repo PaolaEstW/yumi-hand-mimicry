@@ -1,11 +1,11 @@
-from zmqRemoteApi import RemoteAPIClient
 import numpy as np
 import os
 
+from simulator.adapter import SimulatorAdapter
+
 class ObjectManager:
-    def __init__(self):
-        client = RemoteAPIClient()
-        self.sim = client.getObject('sim')
+    def __init__(self, sim: SimulatorAdapter):
+        self.sim = sim
         self.loaded_objects = {}  # Diccionario {nombre: handle}
 
     def load_object(self, stl_name, position=[0,0,0], orientation=[0,0,0]):
@@ -24,12 +24,12 @@ class ObjectManager:
 
         # Importar el objeto en la escena
         scale = 0.001  # porque tus STL están en centímetros
-        handle = self.sim.importShape(0, stl_path, 0, 0, 0)
+        handle = self.sim.import_shape(0, stl_path, 0, 0, 0)
 
         if handle != -1:
-            self.sim.scaleObject(handle, scale, scale, scale)
-            self.sim.setObjectPosition(handle, -1, position)
-            self.sim.setObjectOrientation(handle, -1, orientation)
+            self.sim.scale_object(handle, scale, scale, scale)
+            self.sim.set_object_position(handle, -1, position)
+            self.sim.set_object_orientation(handle, -1, orientation)
             self.loaded_objects[stl_name] = handle
             print(f"✅ Cargado {stl_name} en {position}")
             return handle
@@ -48,9 +48,9 @@ class ObjectManager:
             return
 
         handle = self.loaded_objects[stl_name]
-        self.sim.setObjectPosition(handle, -1, position)
+        self.sim.set_object_position(handle, -1, position)
         if orientation is not None:
-            self.sim.setObjectOrientation(handle, -1, orientation)
+            self.sim.set_object_orientation(handle, -1, orientation)
         print(f"➡️ Movido {stl_name} a {position}")
 
     def get_object_position(self, stl_name):
@@ -59,7 +59,7 @@ class ObjectManager:
         """
         if stl_name in self.loaded_objects:
             handle = self.loaded_objects[stl_name]
-            return np.array(self.sim.getObjectPosition(handle, -1))
+            return np.array(self.sim.get_object_position(handle, -1))
         else:
             print(f"⚠️ {stl_name} no cargado")
             return None
@@ -70,7 +70,7 @@ class ObjectManager:
         """
         if stl_name in self.loaded_objects:
             handle = self.loaded_objects[stl_name]
-            self.sim.removeObject(handle)
+            self.sim.remove_object(handle)
             del self.loaded_objects[stl_name]
             print(f"🗑️ Eliminado {stl_name}")
         else:
@@ -84,14 +84,14 @@ class ObjectManager:
         dummy_name = f"{base_path}/yumi_{suffix}_dummy"
         target_name = f"{base_path}/yumi_{suffix}_target"
 
-        dummy = self.sim.createDummy(0.01)
-        self.sim.setObjectAlias(dummy, dummy_name)
+        dummy = self.sim.create_dummy(0.01)
+        self.sim.set_object_alias(dummy, dummy_name)
 
-        target = self.sim.createDummy(0.01)
-        self.sim.setObjectAlias(target, target_name)
+        target = self.sim.create_dummy(0.01)
+        self.sim.set_object_alias(target, target_name)
 
-        self.sim.setObjectParent(dummy, self.sim.getObject(base_path), True)
-        self.sim.setObjectParent(target, dummy, True)
+        self.sim.set_object_parent(dummy, self.sim.get_object(base_path), True)
+        self.sim.set_object_parent(target, dummy, True)
 
         print(f"🎯 Dummies creados: {dummy_name}, {target_name}")
         return dummy, target

@@ -4,7 +4,7 @@ import json
 import numpy as np
 import time
 import mediapipe as mp
-from coppeliasim_zmqremoteapi_client import RemoteAPIClient
+from simulator import create_simulator
 from utils import pixels_to_coords
 
 
@@ -30,10 +30,9 @@ Y_OFFSET_CM = 70.0   # ajusta el signo si se va al lado contrario
 # ============================================================
 # COPPELIA
 # ============================================================
-def connect_to_coppelia():
-    print("🔌 Conectando a CoppeliaSim...")
-    client = RemoteAPIClient()
-    sim = client.getObject("sim")
+def connect_to_simulator():
+    print("🔌 Conectando al simulador...")
+    sim = create_simulator()
     print("🦾 Conectado")
     return sim
 
@@ -510,9 +509,9 @@ def track_and_control(sim, calib_xy):
         min_tracking_confidence=0.6
     )
 
-    yumi = sim.getObject("/YuMi")
-    tgt_l = sim.getObject("/target_dummy_l")
-    tgt_r = sim.getObject("/target_dummy_r")
+    yumi = sim.get_object("/YuMi")
+    tgt_l = sim.get_object("/target_dummy_l")
+    tgt_r = sim.get_object("/target_dummy_r")
 
     prev_l = [0, 0, 0]
     prev_r = [0, 0, 0]
@@ -553,13 +552,13 @@ def track_and_control(sim, calib_xy):
         if None not in (x_l, y_l, z_l):
             pos = [x_l / 100 + X_OFFSET_L, (y_l - 29) / 100, z_l / 100]
             if has_moved(prev_l, pos):
-                sim.setObjectPosition(tgt_l, yumi, pos)
+                sim.set_object_position(tgt_l, yumi, pos)
                 prev_l = pos
 
         if None not in (x_r, y_r, z_r):
             pos = [x_r / 100 + X_OFFSET_R, (y_r - 29) / 100, z_r / 100]
             if has_moved(prev_r, pos):
-                sim.setObjectPosition(tgt_r, yumi, pos)
+                sim.set_object_position(tgt_r, yumi, pos)
                 prev_r = pos
 
         cv2.imshow("TOP CAM (AUTO-CALIB XY)", frame)
@@ -579,7 +578,7 @@ def main():
     except Exception:
         print("ℹ️ no hay calib_xy.json, intentaré autocalibrar")
 
-    sim = connect_to_coppelia()
+    sim = connect_to_simulator()
     track_and_control(sim, calib_xy)
 
 

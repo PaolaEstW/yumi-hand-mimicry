@@ -4,7 +4,7 @@ import time
 import os
 import math
 import mediapipe as mp
-from coppeliasim_zmqremoteapi_client import RemoteAPIClient
+from simulator import create_simulator
 from utils import pixels_to_coords
 
 
@@ -148,9 +148,9 @@ def track_and_control(sim, calib_xy):
     )
     draw = mp.solutions.drawing_utils
 
-    yumi = sim.getObject(YUMI_PATH)
-    tgt_l = sim.getObject(TARGET_L_PATH)
-    tgt_r = sim.getObject(TARGET_R_PATH)
+    yumi = sim.get_object(YUMI_PATH)
+    tgt_l = sim.get_object(TARGET_L_PATH)
+    tgt_r = sim.get_object(TARGET_R_PATH)
 
     prev_l = prev_r = None
     z_filt_l = z_filt_r = None
@@ -241,10 +241,10 @@ def track_and_control(sim, calib_xy):
         pos_r, z_filt_r = map_hand(dR, False, prev_r, z_filt_r)
 
         if pos_l:
-            sim.setObjectPosition(tgt_l, yumi, pos_l)
+            sim.set_object_position(tgt_l, yumi, pos_l)
             prev_l = pos_l
         if pos_r:
-            sim.setObjectPosition(tgt_r, yumi, pos_r)
+            sim.set_object_position(tgt_r, yumi, pos_r)
             prev_r = pos_r
 
         cv2.putText(frame, "TRACKING OK", (10,30),
@@ -261,7 +261,7 @@ def track_and_control(sim, calib_xy):
 def main():
     with open("calib_xy.json","r") as f:
         calib_xy = json.load(f)
-    sim = RemoteAPIClient().getObject("sim")
+    sim = create_simulator()
     track_and_control(sim, calib_xy)
 
 

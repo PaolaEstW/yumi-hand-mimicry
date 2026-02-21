@@ -1,10 +1,4 @@
-from coppeliasim_zmqremoteapi_client import RemoteAPIClient
+from simulator import create_simulator
 
-def connect_to_coppelia():
-    print("🔌 Intentando conectar a CoppeliaSim (ZeroMQ Remote API)...")
-    client = RemoteAPIClient()
-    sim = client.require('sim')  # ver nota abajo
-    print("🦾 Conectado a CoppeliaSim (ZeroMQ Remote API)")
-    return sim
-sim = connect_to_coppelia()
-print("🦾 Connected to CoppeliaSim. Sim time:", sim.getSimulationTime())
+sim = create_simulator()
+print("🦾 Connected to simulator. Sim time:", sim.get_simulation_time())

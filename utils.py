@@ -4,7 +4,7 @@ import cv2
 
 def safe_get(sim, path):
     try:
-        handle = sim.getObject(path)
+        handle = sim.get_object(path)
         print(f"✅ Found: {path}")
         return handle
     except Exception as e:
@@ -16,7 +16,7 @@ def find_mico_motors(sim, side):
     for i in range(1, 3):
         try:
             path = f"/YuMi/yumi_{side}_gripper/fingers12_motor{i}"
-            h = sim.getObject(path)
+            h = sim.get_object(path)
             print(f"🔧 Found {side}-hand motor: {path}")
             motors.append(h)
         except:
@@ -63,8 +63,8 @@ def control_arm(sim, robot, arm, x, z, dummy_handle=None):
 
     # if dummy is provided, update its position
     if dummy_handle is not None:
-        current_z = sim.getObjectPosition(dummy_handle, -1)[2]  # keep Z height if needed
-        sim.setObjectPosition(dummy_handle, -1, [x, 0.0, z or current_z])
+        current_z = sim.get_object_position(dummy_handle, -1)[2]  # keep Z height if needed
+        sim.set_object_position(dummy_handle, -1, [x, 0.0, z or current_z])
 
 def is_thumb_middle_pinch(hand_landmarks, image_w, image_h, pinch_thresh=0.05):
     thumb_tip = hand_landmarks.landmark[4]

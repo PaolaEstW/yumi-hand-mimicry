@@ -1,0 +1,126 @@
+syntax = "proto3";
+
+package yumi.simulator;
+
+message Vector3 {
+  double x = 1;
+  double y = 2;
+  double z = 3;
+}
+
+message Empty {}
+
+message HandleResponse {
+  int32 handle = 1;
+}
+
+message FloatResponse {
+  double value = 1;
+}
+
+message StringResponse {
+  string value = 1;
+}
+
+message Vector3Response {
+  Vector3 position = 1;
+}
+
+// Object query
+message GetObjectRequest {
+  string path = 1;
+}
+
+message GetObjectPositionRequest {
+  int32 handle = 1;
+  int32 reference = 2;
+}
+
+message GetObjectAliasRequest {
+  int32 handle = 1;
+  int32 index = 2;
+}
+
+// Object manipulation
+message SetObjectPositionRequest {
+  int32 handle = 1;
+  int32 reference = 2;
+  Vector3 position = 3;
+}
+
+message SetObjectOrientationRequest {
+  int32 handle = 1;
+  int32 reference = 2;
+  Vector3 orientation = 3;
+}
+
+message SetObjectAliasRequest {
+  int32 handle = 1;
+  string alias = 2;
+}
+
+message SetObjectParentRequest {
+  int32 child = 1;
+  int32 parent = 2;
+  bool maintain_pose = 3;
+}
+
+message ScaleObjectRequest {
+  int32 handle = 1;
+  double sx = 2;
+  double sy = 3;
+  double sz = 4;
+}
+
+// Object creation / deletion
+message CreateDummyRequest {
+  double size = 1;
+}
+
+message ImportShapeRequest {
+  int32 flags = 1;
+  string path = 2;
+  double sx = 3;
+  double sy = 4;
+  double sz = 5;
+}
+
+message RemoveObjectRequest {
+  int32 handle = 1;
+}
+
+// Joint control
+message SetJointTargetPositionRequest {
+  int32 handle = 1;
+  double angle = 2;
+}
+
+message GetJointPositionRequest {
+  int32 handle = 1;
+}
+
+service SimulatorService {
+  // Simulation state
+  rpc GetSimulationTime(Empty) returns (FloatResponse);
+
+  // Object query
+  rpc GetObject(GetObjectRequest) returns (HandleResponse);
+  rpc GetObjectPosition(GetObjectPositionRequest) returns (Vector3Response);
+  rpc GetObjectAlias(GetObjectAliasRequest) returns (StringResponse);
+
+  // Object manipulation
+  rpc SetObjectPosition(SetObjectPositionRequest) returns (Empty);
+  rpc SetObjectOrientation(SetObjectOrientationRequest) returns (Empty);
+  rpc SetObjectAlias(SetObjectAliasRequest) returns (Empty);
+  rpc SetObjectParent(SetObjectParentRequest) returns (Empty);
+  rpc ScaleObject(ScaleObjectRequest) returns (Empty);
+
+  // Object creation / deletion
+  rpc CreateDummy(CreateDummyRequest) returns (HandleResponse);
+  rpc ImportShape(ImportShapeRequest) returns (HandleResponse);
+  rpc RemoveObject(RemoveObjectRequest) returns (Empty);
+
+  // Joint control
+  rpc SetJointTargetPosition(SetJointTargetPositionRequest) returns (Empty);
+  rpc GetJointPosition(GetJointPositionRequest) returns (FloatResponse);
+}
